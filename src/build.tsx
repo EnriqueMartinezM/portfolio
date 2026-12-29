@@ -1,22 +1,17 @@
 import { writeFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
+import { Layout } from "./Layout";
 
 function Home() {
   return (
-    <html lang="en">
-      <head>
-        <meta charSet="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>Portfolio</title>
-      </head>
-      <body>
-        <main>
-          <h1>Portfolio</h1>
-          <p>Work in progress.</p>
-        </main>
-      </body>
-    </html>
+    <Layout title="Enrique Martínez · Portfolio">
+      <h1>Portfolio</h1>
+      <p>En construcción.</p>
+    </Layout>
   );
 }
 
-writeFileSync("index.html", "<!doctype html>" + renderToStaticMarkup(<Home />));
+writeFileSync(
+  "index.html",
+  "<!doctype html>" + renderToStaticMarkup(<Home />)
+);

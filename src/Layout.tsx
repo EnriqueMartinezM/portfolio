@@ -1,0 +1,39 @@
+import type { ReactNode } from "react";
+
+type LayoutProps = {
+  title: string;
+  children: ReactNode;
+};
+
+export function Layout({ title, children }: LayoutProps) {
+  return (
+    <html lang="es">
+      <head>
+        <meta charSet="utf-8" />
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1"
+        />
+        <title>{title}</title>
+        <link rel="stylesheet" href="/src/styles.css" />
+      </head>
+
+      <body>
+        <header>
+          <a href="/" aria-label="Enrique Martínez · Inicio">
+            EM.
+          </a>
+        </header>
+
+        <main>{children}</main>
+
+        <footer>
+          <span>Enrique Martínez</span>
+          <span className="aside-note" lang="en">
+            No major issues found.
+          </span>
+        </footer>
+      </body>
+    </html>
+  );
+}
