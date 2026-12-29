@@ -2,11 +2,13 @@
   "name": "portfolio",
   "version": "0.1.0",
   "scripts": {
-    "build": "npm run typecheck && tsx src/build.tsx && vite build",
     "dev": "tsx src/build.tsx && vite",
-    "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "test": "npm run build && node --test tests/home.test.mjs"
+    "build:site": "tsx src/build.tsx && vite build",
+    "build": "npm run typecheck && npm run build:site",
+    "test:smoke": "node --test tests/home.test.mjs",
+    "test": "npm run build && npm run test:smoke",
+    "preview": "vite preview"
   },
   "type": "module",
   "dependencies": {
