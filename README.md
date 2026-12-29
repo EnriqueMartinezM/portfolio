@@ -16,3 +16,21 @@ React renders the page to static HTML in `src/build.tsx`. Vite processes the gen
 - `npm run build` checks types and generates the production site.
 - `npm test` runs a fresh build and checks the resulting homepage using the Node.js test runner.
 - `npm run preview` serves the latest production build locally.
+
+## Continuous integration
+
+GitHub Actions runs one Ubuntu job on pull requests targeting
+main and pushes to main.
+
+The workflow uses the Node.js version specified in .nvmrc
+and caches npm downloads.
+
+The following checks run sequentially:
+
+1. Install dependencies with `npm ci`.
+2. Check types with `npm run typecheck`.
+3. Build the static website with `npm run build:site`.
+4. Run smoke tests with `npm run test:smoke`.
+
+For local development, run `npm test` to execute all checks
+with a fresh build.
