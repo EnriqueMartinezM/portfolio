@@ -21,7 +21,7 @@ export function Layout({ title, children }: LayoutProps) {
       <body>
         <header>
           <a href="/" aria-label="Enrique Martínez · Inicio">
-            EM.
+            E.M.
           </a>
         </header>
 
@@ -30,7 +30,7 @@ export function Layout({ title, children }: LayoutProps) {
         <footer>
           <span>Enrique Martínez</span>
           <span className="aside-note" lang="en">
-            No major issues found.
+            Didn't find any major issues.
           </span>
         </footer>
       </body>
