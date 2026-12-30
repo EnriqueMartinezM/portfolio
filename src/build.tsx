@@ -1,6 +1,8 @@
 import { writeFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Layout } from "./Layout";
+import { ProjectCard } from "./ProjectCard";
+import { projects } from "./content/projects";
 
 function Home() {
   return (
@@ -21,9 +23,11 @@ function Home() {
           <nav aria-label="Enlaces destacados">
             <div>
               Proyectos
-              <a href="https://piso-compartido-simulator.onrender.com/">
-                Jugar a Piso Compartido Simulator ↗
-              </a>
+              {projects.map((project) => (
+                <a key={project.slug} href={project.demoUrl}>
+                  Jugar a {project.title} ↗
+                </a>
+              ))}
             </div>
 
             <div>
@@ -60,6 +64,14 @@ function Home() {
           />
           <figcaption>Foto de Irene!</figcaption>
         </figure>
+      </section>
+
+      <section className="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Proyectos</h2>
+
+        {projects.map((project) => (
+          <ProjectCard key={project.slug} project={project} />
+        ))}
       </section>
     </Layout>
   );
