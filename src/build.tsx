@@ -1,12 +1,16 @@
-import { writeFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Layout } from "./Layout";
 import { ProjectCard } from "./ProjectCard";
+import { ProjectPage } from "./ProjectPage";
 import { projects } from "./content/projects";
 
 function Home() {
   return (
-    <Layout title="Enrique Martínez · Portfolio">
+    <Layout
+      title="Enrique Martínez · Portfolio"
+      description="Proyectos de software y escritos de Enrique Martínez, desarrollador y periodista en Vigo."
+    >
       <section className="intro">
         <div>
           <h1>Hola, soy Enrique.</h1>
@@ -81,3 +85,15 @@ writeFileSync(
   "index.html",
   "<!doctype html>" + renderToStaticMarkup(<Home />)
 );
+
+for (const project of projects) {
+  const directory = `projects/${project.slug}`;
+
+  mkdirSync(directory, { recursive: true });
+
+  writeFileSync(
+    `${directory}/index.html`,
+    "<!doctype html>" +
+      renderToStaticMarkup(<ProjectPage project={project} />)
+  );
+}
