@@ -2,10 +2,11 @@ import type { ReactNode } from "react";
 
 type LayoutProps = {
   title: string;
+  description:string;
   children: ReactNode;
 };
 
-export function Layout({ title, children }: LayoutProps) {
+export function Layout({ title, description, children }: LayoutProps) {
   return (
     <html lang="es">
       <head>
@@ -15,6 +16,7 @@ export function Layout({ title, children }: LayoutProps) {
           content="width=device-width, initial-scale=1"
         />
         <title>{title}</title>
+        <meta name="description" content={description} />
         <link rel="stylesheet" href="/src/styles.css" />
       </head>
 
