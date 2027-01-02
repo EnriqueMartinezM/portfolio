@@ -127,6 +127,22 @@ footer {
   outline-offset: 5px;
 }
 
+/* Profile */
+
+.profile {
+  max-width: 60ch;
+  margin-inline: auto;
+}
+
+.profile section {
+  margin-top: 2rem;
+}
+
+.profile a {
+  color: var(--color-accent);
+  text-underline-offset: 0.25em;
+}
+
 /* Homepage */
 
 .intro {

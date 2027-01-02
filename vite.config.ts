@@ -7,6 +7,8 @@ export default defineConfig({
     rolldownOptions: {
       input: [
         "index.html",
+        // Include the generated profile page in Vite's production build.
+        "about/index.html",
         ...projects.map(({ slug }) => `projects/${slug}/index.html`),
       ],
     },

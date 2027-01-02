@@ -4,6 +4,7 @@ import { Layout } from "./Layout";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectPage } from "./ProjectPage";
 import { projects } from "./content/projects";
+import { ProfilePage } from "./ProfilePage";
 
 function Home() {
   return (
@@ -49,6 +50,7 @@ function Home() {
 
             <div>
               Perfiles
+              <a href="/about/">Perfil y contacto</a>
               <a href="https://github.com/EnriqueMartinezM">
                 GitHub ↗
               </a>
@@ -84,6 +86,14 @@ function Home() {
 writeFileSync(
   "index.html",
   "<!doctype html>" + renderToStaticMarkup(<Home />)
+);
+
+// /about/ is served from the index.html file inside the about directory.
+mkdirSync("about", { recursive: true });
+
+writeFileSync(
+  "about/index.html",
+  "<!doctype html>" + renderToStaticMarkup(<ProfilePage />)
 );
 
 for (const project of projects) {
